@@ -2,6 +2,7 @@ import { notFound } from "next/navigation"
 import { QueryCard } from "@/components/query-card"
 import { CONSULTA_VIEWS } from "@/components/consultas"
 import { getConsultaById } from "@/lib/consultas-config"
+import ConsultaIAButton from "@/components/ConsultaIAButton"
 
 export const dynamic = "force-dynamic"
 
@@ -26,9 +27,17 @@ export default async function ConsultaPage({ params }: PageProps) {
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-8 md:px-6">
-      <QueryCard numero={consulta.id} titulo={consulta.titulo} situacao={consulta.situacao}>
+
+      <ConsultaIAButton />
+
+      <QueryCard
+        numero={consulta.id}
+        titulo={consulta.titulo}
+        situacao={consulta.situacao}
+      >
         <View />
       </QueryCard>
+
     </div>
   )
 }
